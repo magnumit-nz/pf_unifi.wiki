@@ -2,6 +2,8 @@
 
 ## Roles
 
+![PacketFence roles](https://raw.githubusercontent.com/magnumit-nz/pf_unifi/main/docs/images/roles.png)
+
 Path:
 
 ```text
@@ -198,6 +200,8 @@ Configuration
 
 ### Wireless
 
+![PacketFence wireless BYOD connection profile](https://raw.githubusercontent.com/magnumit-nz/pf_unifi/main/docs/images/connprofile-wireless.png)
+
 ```text
 Profile: Jumpcloud-BYOD
 Filter: SSID = <WIRELESS_SSID>
@@ -209,6 +213,8 @@ VLAN pool technique: username_hash
 ```
 
 ### Wired
+
+![PacketFence wired 802.1X connection profile](https://raw.githubusercontent.com/magnumit-nz/pf_unifi/main/docs/images/connprofile-wired.png)
 
 ```text
 Profile: Jumpcloud_Wired
