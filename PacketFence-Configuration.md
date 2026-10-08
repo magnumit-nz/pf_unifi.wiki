@@ -10,13 +10,23 @@ Configuration
   -> Roles
 ```
 
-Example roles: `Staff`, `Privileged-Staff`, `Students-9` through `Students-13`, `IoT`, `Guest`, `Voice`, `REJECT`.
+Example roles:
+
+- `Staff`
+- `Privileged-Staff`
+- `Students-9` through `Students-13`
+- `IoT`
+- `Guest`
+- `Voice`
+- `REJECT`
 
 The tested roles use:
 
 ```text
 Max nodes per user = 0
 ```
+
+---
 
 ## Realms
 
@@ -29,13 +39,17 @@ Configuration
   -> Realms
 ```
 
-### DEFAULT
+### DEFAULT Realm
+
+![PacketFence DEFAULT realm](https://raw.githubusercontent.com/magnumit-nz/pf_unifi/main/docs/images/realm-default.png)
 
 ```text
 EAP = Jumpcloud-TTLS
 ```
 
-### NULL
+### NULL Realm
+
+![PacketFence NULL realm](https://raw.githubusercontent.com/magnumit-nz/pf_unifi/main/docs/images/realm-null.png)
 
 ```text
 RADIUS AUTH = Jumpcloud-Radius
@@ -45,7 +59,9 @@ RADIUS ACCT = not configured
 Accounting Type = Load Balance
 ```
 
-### Jumpcloud
+### Jumpcloud Realm
+
+![PacketFence Jumpcloud realm](https://raw.githubusercontent.com/magnumit-nz/pf_unifi/main/docs/images/realm-jumpcloud.png)
 
 ```text
 RADIUS AUTH = Jumpcloud-Radius
@@ -55,7 +71,23 @@ RADIUS ACCT = not configured
 Accounting Type = Load Balance
 ```
 
-## JumpCloud RADIUS Source
+`Authorize from PacketFence` remains enabled so JumpCloud validates credentials while PacketFence makes the final authorization decision.
+
+---
+
+## JumpCloud RADIUS Authentication Source
+
+Path:
+
+```text
+Configuration
+  -> Policies and Access Control
+  -> Authentication Sources
+```
+
+![PacketFence JumpCloud RADIUS source](https://raw.githubusercontent.com/magnumit-nz/pf_unifi/main/docs/images/authsource-jumpcloudradius.png)
+
+Example:
 
 ```text
 Name: Jumpcloud-Radius
@@ -68,7 +100,13 @@ Use Connector: Enabled
 Options: type = auth+acct
 ```
 
+No PacketFence authorization rules are attached to this RADIUS source.
+
+---
+
 ## JumpCloud LDAP Source
+
+Example:
 
 ```text
 Name: Jumpcloud
@@ -101,9 +139,24 @@ Bind DN:
 uid=<LDAP_BIND_USER>,ou=Users,o=<JUMPCLOUD_ORG_ID>,dc=jumpcloud,dc=com
 ```
 
+Use `memberOf` LDAP rules to map directory groups to PacketFence roles. Order rules from most specific to least specific.
+
+---
+
 ## EAP Profiles
 
+Path:
+
+```text
+Configuration
+  -> System Configuration
+  -> RADIUS
+  -> EAP Profiles
+```
+
 ### default
+
+![PacketFence default EAP profile](https://raw.githubusercontent.com/magnumit-nz/pf_unifi/main/docs/images/eapprofile-default.png)
 
 ```text
 Default EAP Type: PEAP
@@ -117,6 +170,8 @@ Fast Profile: default
 
 ### Jumpcloud-TTLS
 
+![PacketFence Jumpcloud-TTLS EAP profile](https://raw.githubusercontent.com/magnumit-nz/pf_unifi/main/docs/images/eapprofile-jumpcloudttls.png)
+
 ```text
 Default EAP Type: TTLS
 Expires: 60
@@ -127,7 +182,19 @@ PEAP Profile: tls-common
 Fast Profile: default
 ```
 
+The `DEFAULT` realm uses `Jumpcloud-TTLS`.
+
+---
+
 ## Connection Profiles
+
+Path:
+
+```text
+Configuration
+  -> Policies and Access Control
+  -> Connection Profiles
+```
 
 ### Wireless
 
@@ -153,6 +220,8 @@ MAC Auth recompute role from portal: Disabled
 VLAN pool technique: username_hash
 ```
 
+---
+
 ## MAB Filter
 
 ```ini
@@ -165,4 +234,16 @@ merge_answer=yes
 condition=node_info.category == "IoT"
 answer.0=control:Proxy-To-Realm = local
 answer.1=request:Realm = local
+```
+
+Both realm assignments are required in the tested implementation.
+
+---
+
+## Dynamic VLAN Reply
+
+```text
+Tunnel-Type = VLAN
+Tunnel-Medium-Type = IEEE-802
+Tunnel-Private-Group-Id = "<VLAN ID>"
 ```

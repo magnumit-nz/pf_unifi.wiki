@@ -1,33 +1,43 @@
 # UniFi Configuration
 
+## PacketFence RADIUS Profile
+
+![UniFi PacketFence RADIUS profile](https://raw.githubusercontent.com/magnumit-nz/pf_unifi/main/docs/images/unifi-packetfence-radius-profile.png)
+
 Create a RADIUS profile for PacketFence.
 
 Enable:
-- Wired RADIUS-assigned VLAN support
-- Wireless RADIUS-assigned VLAN support
-- Accounting Servers
 
-Use:
+- **RADIUS Assigned VLAN Support -> Wired Networks**
+- **RADIUS Assigned VLAN Support -> Wireless Networks**
+- **Accounting Servers**
 
-```text
-Authentication: UDP/1812
-Accounting:     UDP/1813
-```
+Leave TLS disabled when using standard RADIUS over UDP.
 
-Example PacketFence server:
+### Authentication Server
 
-```text
-192.0.2.10
-```
+| Setting | Example |
+| --- | --- |
+| IP Address | `192.0.2.10` |
+| Port | `1812` |
+| Shared Secret | `<RADIUS_SHARED_SECRET>` |
 
-PacketFence returns standard dynamic VLAN attributes:
+### Accounting Server
+
+| Setting | Example |
+| --- | --- |
+| IP Address | `192.0.2.10` |
+| Port | `1813` |
+| Shared Secret | `<RADIUS_SHARED_SECRET>` |
+
+The tested configuration leaves **Interim Update Interval** disabled.
+
+## Dynamic VLANs
+
+UniFi accepts:
 
 ```text
 Tunnel-Type = VLAN
 Tunnel-Medium-Type = IEEE-802
 Tunnel-Private-Group-Id = "<VLAN ID>"
 ```
-
-The RADIUS profile screenshot is maintained in the source repository:
-
-https://github.com/magnumit-nz/pf_unifi/blob/main/docs/images/unifi-packetfence-radius-profile.png

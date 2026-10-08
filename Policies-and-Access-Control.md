@@ -27,8 +27,39 @@ PacketFence Role
 Dynamic VLAN
 ```
 
-Use `memberOf` LDAP conditions to map JumpCloud groups to PacketFence roles.
+## Rule Ordering
 
-Order rules from most specific to least specific.
+Use the most specific LDAP group rules first.
 
-For local MAB, use an explicit node category and force both `Proxy-To-Realm` and `Realm` to `local`.
+Example:
+
+```text
+1. Privileged users
+2. Specialist users
+3. Student cohorts
+4. General staff
+5. Broad Wi-Fi entitlement
+```
+
+## Local MAB
+
+Use an explicit PacketFence node category for trusted MAB devices:
+
+```text
+Registered endpoint
+      |
+      v
+node_info.category == "IoT"
+      |
+      v
+Realm = local
+Proxy-To-Realm = local
+      |
+      v
+IoT role
+      |
+      v
+IoT VLAN
+```
+
+Avoid using `Ethernet-NoEAP` as the sole early authorize-stage detector because legitimate wired PEAP can be caught too early.

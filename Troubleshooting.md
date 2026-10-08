@@ -18,7 +18,7 @@
 13. Did the endpoint receive DHCP and usable connectivity?
 ```
 
-Useful commands:
+## Useful Commands
 
 ```bash
 systemctl status packetfence-radiusd-auth --no-pager -l
