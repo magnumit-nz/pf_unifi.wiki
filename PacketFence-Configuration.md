@@ -230,6 +230,8 @@ VLAN pool technique: username_hash
 
 ## MAB Filter
 
+![PacketFence MAB RADIUS authorize filter](https://raw.githubusercontent.com/magnumit-nz/pf_unifi/main/docs/images/radius-filter.png)
+
 ```ini
 [Unifi-MAC-Auth-Local]
 scopes=packetfence.authorize
