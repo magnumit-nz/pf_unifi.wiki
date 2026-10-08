@@ -49,7 +49,7 @@ Use an explicit PacketFence node category for trusted MAB devices:
 Registered endpoint
       |
       v
-node_info.category == "IoT"
+node_info.category == "UVC"
       |
       v
 Realm = local
