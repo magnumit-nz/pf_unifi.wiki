@@ -31,6 +31,7 @@ UniFi dynamic VLAN
 
 ## Documentation
 
+- [[Architecture]]
 - [[PacketFence Configuration]]
 - [[Policies and Access Control]]
 - [[UniFi Configuration]]

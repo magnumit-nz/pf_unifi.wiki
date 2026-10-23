@@ -2,6 +2,9 @@
 
 - [[Home]]
 
+**Architecture**
+- [[Architecture]]
+
 **PacketFence**
 - [[PacketFence Configuration]]
 - [[Policies and Access Control]]

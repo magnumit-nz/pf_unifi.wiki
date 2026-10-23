@@ -17,7 +17,7 @@ Example roles:
 - `Staff`
 - `Privileged-Staff`
 - `Students-9` through `Students-13`
-- `IoT`
+- `UVC`
 - `Guest`
 - `Voice`
 - `REJECT`

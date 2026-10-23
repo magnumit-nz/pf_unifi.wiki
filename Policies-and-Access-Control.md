@@ -56,10 +56,10 @@ Realm = local
 Proxy-To-Realm = local
       |
       v
-IoT role
+UVC role
       |
       v
-IoT VLAN
+UVC VLAN
 ```
 
 Avoid using `Ethernet-NoEAP` as the sole early authorize-stage detector because legitimate wired PEAP can be caught too early.
